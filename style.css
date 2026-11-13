@@ -175,7 +175,14 @@ body {
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr;
+  /* ⚠️ 必须写 minmax(0, 1fr)，不能写 1fr。
+     1fr 的自动最小值是「内容最小宽度」，而周标签那一排 .tabs 是
+     4 个 nowrap 的胶囊（合计约 449px），会把这个轨道顶到 449 →
+     整张榜单卡 489px，390 的手机上右侧被裁掉一截：周日期被截、
+     第 4 个标签露半个、点赞按钮整颗跑到屏幕外。
+     .tabs 本身已经写了 overflow-x:auto，就是要它自己横滚 ——
+     加上 minmax(0, …) 这条才能让横滚真正生效。 */
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
