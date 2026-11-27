@@ -13,7 +13,7 @@
   就把这里的版本号一起改掉（比如 20261016 → 20261017），
   否则浏览器可能拿旧的脚本去配新的网页，页面就会报错。
 -->
-<link rel="stylesheet" href="./style.css?v=20261112a">
+<link rel="stylesheet" href="./style.css?v=20261112b">
 </head>
 <body>
 
@@ -36,6 +36,17 @@
       <span class="meta-date" id="todayText"></span>
       <span class="meta-dot" aria-hidden="true"></span>
       <span class="meta-count" id="countdownText"></span>
+
+      <!-- 退回门户：六个栏目都挂在根目录下，所以 ../ 就是门户首页。
+           放在意见箱左边，两个胶囊按钮并排，视觉上是一组操作。 -->
+      <a class="inbox-btn back-btn" href="../" title="返回科创8班门户"
+         aria-label="返回科创8班门户">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+          <path d="M14.6 5.4 8 12l6.6 6.6" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="inbox-btn-text">门户</span>
+      </a>
 
       <!-- 私信意见箱：只有投意见的人和管理员看得到内容 -->
       <button class="inbox-btn" id="inboxBtn" type="button"
@@ -306,8 +317,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
-<script src="./config.js?v=20261112a"></script>
-<script src="./mock-data.js?v=20261112a"></script>
-<script src="./app.js?v=20261112a"></script>
+<script src="./config.js?v=20261112b"></script>
+<script src="./mock-data.js?v=20261112b"></script>
+<script src="./app.js?v=20261112b"></script>
 </body>
 </html>
